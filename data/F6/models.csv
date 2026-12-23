@@ -1,0 +1,84 @@
+ID,Cancer,Cell,Group,MSI
+ACH-001454,CRC,C10,No recorded variant,0.0
+ACH-000009,CRC,C2BBE1,Other variant,
+ACH-001458,CRC,C75,No recorded variant,0.0
+ACH-001459,CRC,C80,No recorded variant,0.0
+ACH-001460,CRC,C84,No recorded variant,0.0
+ACH-001461,CRC,C99,No recorded variant,0.0
+ACH-000963,CRC,CCK81,Other variant,
+ACH-000249,CRC,CL11,No recorded variant,0.0
+ACH-000798,CRC,CL40,No recorded variant,0.0
+ACH-000253,CRC,COLO201,No recorded variant,0.0
+ACH-001039,CRC,COLO205,No recorded variant,
+ACH-000202,CRC,COLO320,No recorded variant,0.0
+ACH-000350,CRC,COLO678,No recorded variant,0.0
+ACH-002233,CRC,DIFI,No recorded variant,
+ACH-001061,CRC,DLD1,Other variant,
+ACH-002024,CRC,ECC4,No recorded variant,0.0
+ACH-001345,CRC,GP5D,Other variant,
+ACH-001081,CRC,HCC2998,Other variant,
+ACH-000467,CRC,HCC56,Other variant,
+ACH-000971,CRC,HCT116,LikelyLoF,1.0
+ACH-000997,CRC,HCT15,Other variant,
+ACH-000986,CRC,HT115,LikelyLoF,0.0
+ACH-000552,CRC,HT29,Other variant,
+ACH-000926,CRC,HT55,Other variant,
+ACH-002654,CRC,JVE015,No recorded variant,0.0
+ACH-002659,CRC,JVE127,No recorded variant,0.0
+ACH-002660,CRC,JVE187,No recorded variant,0.0
+ACH-002662,CRC,JVE207,No recorded variant,0.0
+ACH-002664,CRC,JVE253,No recorded variant,0.0
+ACH-000969,CRC,KM12,Other variant,
+ACH-002669,CRC,KP363T,No recorded variant,0.0
+ACH-000950,CRC,LOVO,Other variant,
+ACH-000252,CRC,LS1034,No recorded variant,0.0
+ACH-000501,CRC,LS123,No recorded variant,0.0
+ACH-000957,CRC,LS180,No recorded variant,1.0
+ACH-000985,CRC,LS411N,Other variant,
+ACH-000007,CRC,LS513,No recorded variant,0.0
+ACH-000935,CRC,MDST8,Other variant,
+ACH-000491,CRC,NCIH716,No recorded variant,0.0
+ACH-000403,CRC,NCIH747,LikelyLoF,0.0
+ACH-000296,CRC,OUMS23,No recorded variant,0.0
+ACH-000565,CRC,RCM1,No recorded variant,0.0
+ACH-000943,CRC,RKO,Other variant,
+ACH-000286,CRC,SNU1033,No recorded variant,0.0
+ACH-002538,CRC,SNU1235,No recorded variant,0.0
+ACH-001786,CRC,SNU1544,Other variant,
+ACH-002535,CRC,SNU254,No recorded variant,0.0
+ACH-000683,CRC,SNU503,Other variant,
+ACH-000532,CRC,SNU61,No recorded variant,0.0
+ACH-000991,CRC,SNU81,Other variant,
+ACH-002530,CRC,SNU977,No recorded variant,
+ACH-000722,CRC,SNUC1,No recorded variant,0.0
+ACH-000959,CRC,SNUC4,LikelyLoF,1.0
+ACH-000970,CRC,SNUC5,Other variant,
+ACH-000489,CRC,SW1116,No recorded variant,0.0
+ACH-000470,CRC,SW1463,No recorded variant,0.0
+ACH-000820,CRC,SW403,No recorded variant,0.0
+ACH-000958,CRC,SW48,Other variant,
+ACH-000651,CRC,SW620,Other variant,
+ACH-001399,CRC,SW626,No recorded variant,0.0
+ACH-000421,CRC,SW837,No recorded variant,0.0
+ACH-000381,CRC,T84,No recorded variant,0.0
+ACH-002025,CRC,TT1TKB,No recorded variant,0.0
+ACH-000864,UCEC,COLO684,No recorded variant,1.0
+ACH-000435,UCEC,EFE184,No recorded variant,0.0
+ACH-000978,UCEC,EN,LikelyLoF,1.0
+ACH-001517,UCEC,HEC1,Other variant,
+ACH-001518,UCEC,HEC116,LikelyLoF,1.0
+ACH-000972,UCEC,HEC151,LikelyLoF,1.0
+ACH-000941,UCEC,HEC1B,LikelyLoF,1.0
+ACH-000996,UCEC,HEC251,LikelyLoF,0.0
+ACH-000946,UCEC,HEC265,No recorded variant,1.0
+ACH-000831,UCEC,HEC50B,No recorded variant,0.0
+ACH-000994,UCEC,HEC59,Other variant,
+ACH-002026,UCEC,HHUA,Other variant,
+ACH-002027,UCEC,HOUAI,LikelyLoF,1.0
+ACH-000961,UCEC,ISHIKAWAHERAKLIO02ER,Other variant,
+ACH-000928,UCEC,JHUEM1,LikelyLoF,1.0
+ACH-000993,UCEC,JHUEM7,LikelyLoF,0.0
+ACH-000293,UCEC,KLE,No recorded variant,0.0
+ACH-000192,UCEC,MFE280,No recorded variant,0.0
+ACH-000879,UCEC,MFE296,No recorded variant,1.0
+ACH-000974,UCEC,SNGM,No recorded variant,1.0

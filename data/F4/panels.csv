@@ -1,0 +1,33 @@
+﻿panel,cancer,Feature,column,method
+A,UCEC,TMB,TMB_NONSYNONYMOUS,Genomic
+A,UCEC,SNV neoantigen burden,PanImmune__SNV_neoantigen_count,Genomic
+A,UCEC,HRD,PanImmune__HRD,Genomic
+A,UCEC,Antigen presentation (APM1),PanImmune__APM1,Presentation
+A,UCEC,MHC class I,PanImmune__MHC_I,Presentation
+A,UCEC,MHC class II,PanImmune__MHC_II,Presentation
+A,UCEC,IFN-gamma response,PanImmune__IFN_gamma_Response,Activity
+A,UCEC,ICR activation,PanImmune__ICR_activation,Activity
+A,UCEC,ICR inhibition,PanImmune__ICR_inhibition,Checkpoint
+A,UCEC,PD-L1 expression score,PanImmune__PDL1_score,Checkpoint
+A,UCEC,CTLA4 expression score,PanImmune__CTLA4_score,Checkpoint
+A,UCEC,IPS (CTLA4-neg/PD1-neg),TCIA__ips_ctla4_neg_pd1_neg,Composite
+B,CRC,TMB,TMB_NONSYNONYMOUS,Genomic
+B,CRC,SNV neoantigen burden,PanImmune__SNV_neoantigen_count,Genomic
+B,CRC,HRD,PanImmune__HRD,Genomic
+B,CRC,Antigen presentation (APM1),PanImmune__APM1,Presentation
+B,CRC,MHC class I,PanImmune__MHC_I,Presentation
+B,CRC,MHC class II,PanImmune__MHC_II,Presentation
+B,CRC,IFN-gamma response,PanImmune__IFN_gamma_Response,Activity
+B,CRC,ICR activation,PanImmune__ICR_activation,Activity
+B,CRC,ICR inhibition,PanImmune__ICR_inhibition,Checkpoint
+B,CRC,PD-L1 expression score,PanImmune__PDL1_score,Checkpoint
+B,CRC,CTLA4 expression score,PanImmune__CTLA4_score,Checkpoint
+B,CRC,IPS (CTLA4-neg/PD1-neg),TCIA__ips_ctla4_neg_pd1_neg,Composite
+C,UCEC,Predicted SNV neoantigen burden,PanImmune__SNV_neoantigen_count,PanImmune
+D,UCEC,IFN-gamma response,PanImmune__IFN_gamma_Response,PanImmune
+E,UCEC,Activated dendritic cells,xCell__aDC,xCell
+F,UCEC,CD8 T cells,TCGA_CD__T cell CD8+_TIMER,TIMER
+G,CRC,Predicted SNV neoantigen burden,PanImmune__SNV_neoantigen_count,PanImmune
+H,CRC,CD8 T cells,TCGA_CD__T cell CD8+_CIBERSORT,CIBERSORT
+I,CRC,Cytotoxic lymphocytes,MCPcounter__Cytotoxic lymphocytes,MCPcounter
+J,CRC,Immune effector activation,PanImmune__ICR_activation,PanImmune ICR-ACT

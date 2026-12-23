@@ -1,0 +1,7 @@
+Original group,Revised MSI-H pLOF,Revised MSI-H WT,Revised MSS/MSI-L pLOF,Revised MSS/MSI-L WT,Excluded other MUT,Excluded non-PASS only,Outside primary MAF,Total
+MSI LOF,2,0,0,0,0,1,0,3
+MSS LOF,0,0,3,0,0,0,0,3
+MSI WT,0,40,0,15,1,1,3,60
+MSS WT,0,2,0,398,4,1,26,431
+Absent from original table,6,4,6,14,20,10,0,60
+Total,8,46,9,427,25,13,29,557

@@ -1,0 +1,11 @@
+Cohort,Population,Variant group,Adjustment
+Samstein,CRC,pLOF,Log TMB
+Samstein,CRC,all-MUT,Log TMB
+Samstein,Pan-cancer,pLOF,Log TMB
+Samstein,Pan-cancer,pLOF,Linear TMB
+MSK-CHORD,CRC,pLOF,Log TMB
+MSK-CHORD,CRC,pLOF,Log TMB + MSI
+MSK-CHORD,CRC,all-MUT,Log TMB
+MSK-CHORD,CRC,all-MUT,Log TMB + MSI
+MSK-CHORD,Five cancers,pLOF,Log TMB
+MSK-CHORD,Five cancers,pLOF,Log TMB + MSI
