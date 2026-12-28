@@ -53,13 +53,42 @@ def factorial():
     e.to_csv(out/'F9_EdU_summary_check.csv',index=False)
     print('Figure 9:',a.test.eq('interaction').sum(),'factorial fits and',len(e),'EdU F-to-P checks.')
 
-def supplement():
-    c = pd.read_csv(root/'data/F7/S7C.csv')
+def s7c(source=None):
+    """Compare raw colony counts in each cell line using a two-sided Welch t test."""
+    source = root / 'data/F7/S7C.csv' if source is None else source
+    counts = pd.read_csv(source)
+    required = ['cell', 'Group', 'observation', 'colonies']
+    if not set(required).issubset(counts.columns) or counts[required].isna().any().any():
+        raise ValueError('S7C requires complete cell, Group, observation and colonies fields.')
+    if counts.empty or counts.duplicated(['cell', 'Group', 'observation']).any():
+        raise ValueError('Expected one S7C count per biological replicate and group.')
+    counts['colonies'] = pd.to_numeric(counts['colonies'], errors='raise')
+    if not np.isfinite(counts.colonies).all() or (counts.colonies < 0).any() or (counts.colonies % 1 != 0).any():
+        raise ValueError('S7C requires non-negative integer colony counts before normalization.')
+
+    groups = ('si-NC', 'si-BRD2-1')
     rows = []
-    for cell,g in c.groupby('cell'):
-        a,b = [g.loc[g.Group==x,'colonies'] for x in ('si-NC','si-BRD2-2')]
-        rows.append([cell,a.mean(),b.mean(),*stats.f_oneway(a,b)])
-    pd.DataFrame(rows,columns=['cell','si-NC','si-BRD2-2','F','P']).to_csv(out/'S7C.csv',index=False)
+    for cell, block in counts.groupby('cell'):
+        if set(block.Group) != set(groups):
+            raise ValueError(f'{cell}: verify the S7C group labels. Expected si-NC and si-BRD2-1.')
+        control, treated = [block.loc[block.Group == label, 'colonies'].to_numpy() for label in groups]
+        if len(control) != 3 or len(treated) != 3:
+            raise ValueError(f'{cell}: S7C requires three independent experiments per group.')
+        if control.mean() == 0 or (np.ptp(control) == 0 and np.ptp(treated) == 0):
+            raise ValueError(f'{cell}: cannot compute the relative mean or Welch statistic.')
+        test = stats.ttest_ind(treated, control, equal_var=False, alternative='two-sided')
+        rows.append([cell, control.mean(), treated.mean(), treated.mean() / control.mean(),
+                     test.statistic, test.df, test.pvalue])
+
+    columns = ['cell', *groups, 'relative_mean', 't', 'df', 'P']
+    result = pd.DataFrame(rows, columns=columns)
+    out.mkdir(exist_ok=True)
+    result.to_csv(out / 'S7C.csv', index=False)
+    return result
+
+
+def supplement():
+    s7c()
     flow = pd.read_csv(root/'data/F7/S8B.csv')
     r = []
     for base,treated in [('si-NC','si-BRD2'),('Vehicle','BBC0403')]:
