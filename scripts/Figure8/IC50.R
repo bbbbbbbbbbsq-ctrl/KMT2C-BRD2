@@ -6,8 +6,7 @@ dir.create(out_dir, recursive=TRUE, showWarnings=FALSE)
 meta <- unique(read.csv("data/F9/cells.csv")[c("Cell","Group")])
 stopifnot(!anyNA(meta),!anyDuplicated(meta$Cell),all(meta$Group %in% c("WT","LOF")))
 status_map <- setNames(meta$Group,meta$Cell)
-pal <- c("HT-29"="#5B8FA8",SW480="#244E80",HCT116="#C26B51","RL95-2"="#E08F4F",LS411N="#9C4A35")
-ord <- names(pal)
+ord <- c("HT-29", "SW480", "HCT116", "RL95-2", "LS411N")
 stopifnot(setequal(names(status_map), ord))
 if(!file.exists(path)) stop("找不到输入文件 ",path)
 raw <- read.csv(path,check.names=FALSE)
@@ -16,7 +15,6 @@ stopifnot(names(raw)[1]=="Cell",length(dose)>=4,all(is.finite(dose)),!anyDuplica
 max_dose <- max(dose)
 line <- raw$Cell
 stopifnot(setequal(line,ord))
-x <- seq(0,max_dose,length.out=cfg$render_dpi)
 
 fit_line <- function(ln){
   y <- as.matrix(raw[which(line==ln),-1,drop=FALSE])
@@ -57,8 +55,7 @@ fit_line <- function(ln){
   if(flag!="OK") warning(ln," 斜率接近边界或 ED50 不在非零实测浓度范围内，需核查。")
   list(tab=data.frame(line=ln,status=status_map[[ln]],relative_IC50_uM=ed,lower_OD=low,upper_OD=upper,
                       slope=b,midpoint_pct=50*(1+low/upper),n=nrow(y),fit_check=flag),
-       obs=data.frame(line=ln,conc_uM=dose,mean_OD=avg,sd_OD=sdv,viability_pct=100*avg/upper,sd_pct=100*sdv/upper),
-       curve=100*(low+(upper-low)*shape(x,par))/upper)
+       obs=data.frame(line=ln,conc_uM=dose,mean_OD=avg,sd_OD=sdv,viability_pct=100*avg/upper,sd_pct=100*sdv/upper))
 }
 fits <- setNames(lapply(ord,fit_line),ord)
 tab <- do.call(rbind,lapply(fits,"[[","tab"))
@@ -67,34 +64,5 @@ dir.create(out_dir,recursive=TRUE,showWarnings=FALSE)
 out <- file.path(out_dir,"IC50_KMT2C_WTvsLOF_SW480")
 write.csv(tab,paste0(out,"_IC50.csv"),row.names=FALSE)
 write.csv(obs,paste0(out,"_observed.csv"),row.names=FALSE)
-draw <- function(fmt){
-  file <- paste0(out,".",fmt)
-  if(fmt=="pdf"){
-    if(capabilities("cairo")) cairo_pdf(file,width=7,height=4.4,family="Arial",bg="white")
-    else pdf(file,width=7,height=4.4,useDingbats=FALSE)
-  } else png(file,width=7,height=4.4,units="in",res=cfg$render_dpi,bg="white",
-             type=if(capabilities("cairo")) "cairo" else getOption("bitmapType"))
-  on.exit(dev.off())
-  par(family=if(capabilities("cairo")) "Arial" else "sans",mar=c(4.1,4.6,.65,.75),mgp=c(2.65,.7,0),las=1,bty="l",tcl=-.25)
-  limits <- range(pretty(range(0,100,obs$viability_pct+obs$sd_pct,obs$viability_pct-obs$sd_pct)))
-  plot(NA,xlim=c(0,max_dose),ylim=limits,axes=FALSE,xlab="",ylab="")
-  axis(1,at=sort(dose));axis(2,at=pretty(limits));box(bty="l")
-  mtext("Concentration (µM)",1,line=2.55,font=2)
-  mtext("Cell viability (%)",2,line=2.85,font=2,las=0)
-  abline(h=50,lty=2,col="grey65")
-  for(ln in ord) lines(x,fits[[ln]]$curve,col=pal[ln],lwd=2.3)
-  for(ln in ord){
-    z <- fits[[ln]]$obs
-    with(z,{
-      segments(dose,viability_pct-sd_pct,dose,viability_pct+sd_pct,col=pal[ln])
-      for(k in c(-1,1)) segments(dose-.4,viability_pct+k*sd_pct,dose+.4,viability_pct+k*sd_pct,col=pal[ln])
-      points(dose,viability_pct,pch=16,cex=.88,col=pal[ln])
-    })
-  }
-  labs <- sprintf("%s · %s  (rel. IC50 = %.1f µM)",tab$line,tab$status,tab$relative_IC50_uM)
-  legend("bottomleft",legend=labs,col=pal[ord],lwd=2.2,pch=16,bty="n",cex=.82,y.intersp=1.06)
-}
-draw("png")
-draw("pdf")
 print(tab,digits=5)
 message("输出目录 ",out_dir)
